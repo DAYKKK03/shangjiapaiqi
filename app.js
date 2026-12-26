@@ -1,3 +1,4 @@
+// Keep legacy storage and record keys so existing account and batch data stays readable.
 const STORAGE_KEY = "merchant-content-ops-v1";
 const SYNC_CONFIG_KEY = "merchant-ops-sync-config";
 
@@ -182,9 +183,9 @@ function renderMetrics(merchantViews, batchViews) {
   const activeBatches = batchViews.filter((item) => !["done"].includes(item.stage)).length;
 
   const metrics = [
-    { label: "商家总数", value: merchantViews.length },
+    { label: "账号总数", value: merchantViews.length },
     { label: "当前成片库存", value: `${totalInventory} 条` },
-    { label: "高风险商家", value: `${redCount} 家` },
+    { label: "高风险账号", value: `${redCount} 个` },
     { label: "在途批次", value: `${activeBatches} 个` },
   ];
 
@@ -203,7 +204,7 @@ function renderMetrics(merchantViews, batchViews) {
 function renderMerchantCards(merchantViews) {
   refs.merchantCards.innerHTML = "";
   if (!merchantViews.length) {
-    refs.merchantCards.innerHTML = '<div class="empty-state">还没有商家，先新建一个。</div>';
+    refs.merchantCards.innerHTML = '<div class="empty-state">还没有内容账号，先新建一个。</div>';
     return;
   }
 
@@ -310,7 +311,7 @@ function renderBatchBoard(batchViews) {
   refs.batchBoard.innerHTML = "";
   const template = document.getElementById("batch-column-template");
   if (!batchViews.length) {
-    refs.batchBoard.innerHTML = '<div class="empty-state">暂无商家执行任务</div>';
+    refs.batchBoard.innerHTML = '<div class="empty-state">暂无拍摄批次</div>';
     return;
   }
 
@@ -525,8 +526,8 @@ function buildBatchView(batch, merchantViews) {
   return {
     ...batch,
     id: batch.id,
-    name: `${merchantView?.name ?? "未关联商家"}-${targetDate}`,
-    merchantName: merchantView?.name ?? "未关联商家",
+    name: `${merchantView?.name ?? "未关联账号"}-${targetDate}`,
+    merchantName: merchantView?.name ?? "未关联账号",
     merchantId: batch.merchantId,
     stageLabel: STAGES.find((item) => item.id === batch.stage)?.label ?? batch.stage,
     targetDateLabel: formatDate(targetDate),
@@ -658,7 +659,7 @@ function openMerchantModal(merchant) {
   refs.merchantForm.reset();
   clearWeekdaySelection();
   if (merchant) {
-    refs.merchantModalTitle.textContent = "编辑商家";
+    refs.merchantModalTitle.textContent = "编辑账号";
     refs.merchantId.value = merchant.id;
     refs.merchantName.value = merchant.name;
     refs.merchantRuleType.value = merchant.ruleType;
@@ -670,7 +671,7 @@ function openMerchantModal(merchant) {
       if (checkbox) checkbox.checked = true;
     });
   } else {
-    refs.merchantModalTitle.textContent = "新建商家";
+    refs.merchantModalTitle.textContent = "新建账号";
     refs.merchantId.value = "";
     refs.merchantBatchOutput.value = 3;
   }
@@ -716,7 +717,7 @@ function saveMerchant() {
 }
 
 function deleteMerchant(merchantId) {
-  if (!window.confirm("确定要删除这个商家吗？相关的拍摄批次也会被删除。")) {
+  if (!window.confirm("确定要删除这个账号吗？相关的拍摄批次也会被删除。")) {
     return;
   }
   
@@ -728,7 +729,7 @@ function deleteMerchant(merchantId) {
 
 function openBatchModal(batch) {
   if (state.merchants.length === 0) {
-    window.alert("请先创建商家，再新建拍摄批次。");
+    window.alert("请先创建账号，再新建拍摄批次。");
     return;
   }
 
@@ -1212,7 +1213,7 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `merchant-content-ops-${state.planningDate}.json`;
+  link.download = `account-content-ops-${state.planningDate}.json`;
   link.click();
   URL.revokeObjectURL(url);
 }

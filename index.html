@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="面向本地生活商家代运营的视频库存、断更预警与拍摄排期工具。"
+      content="面向短视频创作者和内容团队的账号库存、断更预警与拍摄排期工具。"
     />
     <meta name="theme-color" content="#b8562e" />
     <title>不断更排期台</title>
@@ -18,10 +18,10 @@
     <div class="page-shell">
       <header class="hero">
         <div>
-          <p class="eyebrow">Local Business Content Ops</p>
+          <p class="eyebrow">Content Production Planner</p>
           <h1>不断更排期台</h1>
           <p class="hero-copy">
-            用一套面向代运营的库存和生产排期工具，盯住谁快断更、下一批最晚什么时候开工。
+            按账号管理成片库存和发布节奏，找出下一次内容缺口和最晚开工时间。
           </p>
         </div>
         <div class="hero-panel">
@@ -43,11 +43,11 @@
         <div class="panel panel-wide">
           <div class="section-header">
             <div>
-              <p class="section-kicker">Merchant Inventory</p>
-              <h2>商家总览</h2>
+              <p class="section-kicker">Account Inventory</p>
+              <h2>账号总览</h2>
             </div>
             <button id="open-merchant-modal" class="primary-button">
-              新建商家
+              新建账号
             </button>
           </div>
           <div id="merchant-cards" class="merchant-cards"></div>
@@ -97,8 +97,8 @@
       <form id="merchant-form" class="modal-form" method="dialog">
         <div class="modal-head">
           <div>
-            <p class="section-kicker">Merchant Setup</p>
-            <h3 id="merchant-modal-title">新建商家</h3>
+            <p class="section-kicker">Account Setup</p>
+            <h3 id="merchant-modal-title">新建账号</h3>
           </div>
           <button type="button" class="icon-button" data-close-modal="merchant-modal">
             ×
@@ -108,7 +108,7 @@
         <input type="hidden" id="merchant-id" />
 
         <label class="field">
-          <span>商家名称</span>
+          <span>账号名称</span>
           <input id="merchant-name" type="text" required />
         </label>
 
@@ -153,7 +153,7 @@
           <button type="button" class="ghost-button" data-close-modal="merchant-modal">
             取消
           </button>
-          <button type="submit" class="primary-button">保存商家</button>
+          <button type="submit" class="primary-button">保存账号</button>
         </div>
       </form>
     </dialog>
@@ -174,7 +174,7 @@
 
         <div class="field-grid">
           <label class="field">
-            <span>所属商家</span>
+            <span>所属账号</span>
             <select id="batch-merchant-id" required></select>
           </label>
           <label class="field">
